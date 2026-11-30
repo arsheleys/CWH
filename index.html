@@ -4,28 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Community Wellbeing Hub</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="Homepage">CWH</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
+      <a class="brand" href="index.html" aria-label="Community Wellbeing Hub home">CWH</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="events.html">Events</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="news.html">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li>
+          <button class="text-size-toggle" id="text-size-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">A+</span>
+            <span class="visually-hidden">Larger text</span>
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="main" aria-labelledby="main-title">
       <div class="main-content">
         <h1 id="main-title">Welcome to the Community Wellbeing Hub!</h1>
         <p class="main-text">Join workshops, events and come make friends or find the help you need.</p>
         <div class="main-actions">
-          <a class="button button-primary" href="services.html">View services</a>
+          <a class="button button-primary" href="services.html">View Services</a>
           <a class="button button-secondary" href="events.html">View Events</a>
         </div>
       </div>
@@ -38,21 +49,21 @@
 
       <div class="card-grid">
         <article class="card">
-          <div class="card-icon" aria-hidden="true">01</div>
+          <!--<div class="card-icon" aria-hidden="true">1</div>-->
           <h3>Services & Advice</h3>
           <p>We offer serives and advice related to your physical and mental health, finances aditionally we offer support to families in need.</p>
           <a class="card-link" href="services.html">Learn more</a>
         </article>
 
         <article class="card">
-          <div class="card-icon" aria-hidden="true">02</div>
+          <!--<div class="card-icon" aria-hidden="true">2</div>-->
           <h3>Events & Workshops</h3>
           <p>We offer and organise events and workshops happening right here in the community hub. Make friends and follow your passion.</p>
           <a class="card-link" href="events.html">Learn more</a>
         </article>
 
         <article class="card">
-          <div class="card-icon" aria-hidden="true">03</div>
+          <!--<div class="card-icon" aria-hidden="true">3</div>-->
           <h3>Our Schedule</h3>
           <p>We are open from Monday to Saturday from 08:00 to 21:00, there is no entrance fee so feel free to visit us at:</p>
           <p>Mapleoak Road 4356, Pine Neighbourhood</p>
@@ -81,5 +92,7 @@
   <footer class="site-footer">
     <p>&copy; 2026 CWH. All rights reserved.</p>
   </footer>
+  <script src="accessibility.js"></script>
+  <script src="navigation.js"></script>
 </body>
 </html>

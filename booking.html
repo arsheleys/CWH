@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking | Community Wellbeing Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Community Wellbeing Hub home">CWH</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="news.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <button class="text-size-toggle" id="text-size-toggle" type="button" aria-pressed="false">
+            <span aria-hidden="true">A+</span>
+            <span class="visually-hidden">Larger text</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero-inner">
+        <div>
+          <p class="eyebrow">Events &amp; workshops</p>
+          <h1 id="page-title">Book a place</h1>
+          <p class="page-lead">A few details are needed to complete your booking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section booking-section" aria-label="Booking wizard">
+      <ol class="booking-steps" id="booking-progress" aria-label="Booking progress">
+        <li class="booking-step booking-step-current" data-step-indicator="1" aria-current="step"><span>1</span><strong>Contact</strong></li>
+        <li class="booking-step" data-step-indicator="2"><span>2</span><strong>Details</strong></li>
+        <li class="booking-step" data-step-indicator="3"><span>3</span><strong>Code</strong></li>
+        <li class="booking-step" data-step-indicator="4"><span>4</span><strong>Confirm</strong></li>
+      </ol>
+      <p class="visually-hidden" id="wizard-status" aria-live="polite">Step 1 of 4: Contact details</p>
+
+      <div class="booking-layout">
+        <form class="form-panel booking-wizard" id="booking-wizard" novalidate>
+          <section class="wizard-panel" data-wizard-panel="1" aria-labelledby="contact-step-title">
+            <p class="eyebrow">Step 1 of 4</p>
+            <h2 id="contact-step-title" tabindex="-1">Your contact details</h2>
+            <p class="wizard-intro">Tell us who is booking and how we can reach you.</p>
+            <div class="form-grid">
+              <div class="form-field form-field-wide">
+                <label for="full-name">Full name</label>
+                <input id="full-name" name="full-name" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="contact-help">
+              </div>
+              <div class="form-field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="contact-help">
+              </div>
+            </div>
+            <p class="field-help" id="contact-help">Enter a phone number or email address. If you provide both, a live service would use your phone number.</p>
+            <div class="wizard-actions wizard-actions-end">
+              <button class="button button-primary" type="button" data-wizard-next>Continue</button>
+            </div>
+          </section>
+
+          <section class="wizard-panel" data-wizard-panel="2" aria-labelledby="personal-step-title" hidden>
+            <p class="eyebrow">Step 2 of 4</p>
+            <h2 id="personal-step-title" tabindex="-1">Personal &amp; emergency details</h2>
+            <p class="wizard-intro">These details help us make sure the right support is available.</p>
+            <div class="form-field">
+              <label for="date-of-birth">Date of birth</label>
+              <input id="date-of-birth" name="date-of-birth" type="date" autocomplete="bday" required>
+            </div>
+
+            <fieldset class="form-group guardian-group" id="guardian-group" hidden>
+              <legend>Parent or guardian contact</legend>
+              <p class="field-help">Required for anyone under 18.</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="guardian-name">Name</label>
+                  <input id="guardian-name" name="guardian-name" autocomplete="name">
+                </div>
+                <div class="form-field">
+                  <label for="guardian-phone">Phone number <span class="field-note">(optional)</span></label>
+                  <input id="guardian-phone" name="guardian-phone" type="tel" autocomplete="tel" aria-describedby="guardian-contact-help">
+                </div>
+                <div class="form-field">
+                  <label for="guardian-email">Email address <span class="field-note">(optional)</span></label>
+                  <input id="guardian-email" name="guardian-email" type="email" autocomplete="email" aria-describedby="guardian-contact-help">
+                </div>
+              </div>
+              <p class="field-help" id="guardian-contact-help">Provide a phone number, an email address, or both.</p>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend>Emergency contact <span class="field-note">(optional)</span></legend>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="emergency-name">Name</label>
+                  <input id="emergency-name" name="emergency-name" autocomplete="off">
+                </div>
+                <div class="form-field">
+                  <label for="emergency-phone">Phone number</label>
+                  <input id="emergency-phone" name="emergency-phone" type="tel" autocomplete="off">
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="wizard-actions">
+              <button class="button button-secondary" type="button" data-wizard-back>Back</button>
+              <button class="button button-primary" type="button" data-wizard-next>Continue</button>
+            </div>
+          </section>
+
+          <section class="wizard-panel" data-wizard-panel="3" aria-labelledby="code-step-title" hidden>
+            <p class="eyebrow">Step 3 of 4</p>
+            <h2 id="code-step-title" tabindex="-1">Confirm your contact</h2>
+            <p class="wizard-intro">Enter the six-digit confirmation code.</p>
+            <p class="field-help" id="code-recipient"></p>
+            <div class="form-field code-field">
+              <label for="confirmation-code">Confirmation code</label>
+              <input id="confirmation-code" name="confirmation-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" aria-describedby="code-help" required>
+            </div>
+            <p class="field-help" id="code-help">Code delivery and verification are not connected in this prototype; enter any six digits to preview the next step.</p>
+            <div class="wizard-actions">
+              <button class="button button-secondary" type="button" data-wizard-back>Back</button>
+              <button class="button button-primary" type="button" data-wizard-next>Continue</button>
+            </div>
+          </section>
+
+          <section class="wizard-panel" data-wizard-panel="4" aria-labelledby="review-step-title" hidden>
+            <p class="eyebrow">Step 4 of 4</p>
+            <h2 id="review-step-title" tabindex="-1">Confirm your booking</h2>
+            <p class="wizard-intro">Review your details before finishing.</p>
+            <dl class="review-list">
+              <div><dt>Name</dt><dd data-review="name"></dd></div>
+              <div><dt>Contact</dt><dd data-review="contact"></dd></div>
+              <div><dt>Date of birth</dt><dd data-review="date-of-birth"></dd></div>
+              <div><dt>Parent or guardian</dt><dd data-review="guardian-contact"></dd></div>
+              <div><dt>Emergency contact</dt><dd data-review="emergency-contact"></dd></div>
+            </dl>
+            <label class="checkbox-field" for="confirm-details">
+              <input id="confirm-details" name="confirm-details" type="checkbox" required>
+              <span>I confirm these details are correct.</span>
+            </label>
+            <div class="wizard-actions">
+              <button class="button button-secondary" type="button" data-wizard-back>Back</button>
+              <button class="button button-primary" type="submit">Finish booking</button>
+            </div>
+            <div class="booking-complete" id="booking-complete" role="status" hidden>
+              <span class="booking-complete-check" aria-hidden="true">✓</span>
+              <div>
+                <p class="eyebrow">Confirmation</p>
+                <h3>Booking details confirmed</h3>
+                <p>Your details are confirmed in this preview. No booking has been submitted to a service.</p>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <aside class="booking-aside" aria-label="Booking information">
+          <section class="booking-summary" aria-labelledby="summary-title">
+            <p class="eyebrow">Your selection</p>
+            <h2 id="summary-title">Event details</h2>
+            <dl>
+              <div><dt>Event</dt><dd>Event or workshop</dd></div>
+              <div><dt>Date</dt><dd>Date to be confirmed</dd></div>
+              <div><dt>Time</dt><dd>Time to be confirmed</dd></div>
+            </dl>
+            <a class="text-link" href="events.html">Choose a different event</a>
+          </section>
+          <p class="privacy-note">Your contact details will be used to manage this booking.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 CWH. All rights reserved.</p>
+  </footer>
+  <script src="accessibility.js"></script>
+  <script src="navigation.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
