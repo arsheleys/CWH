@@ -88,15 +88,15 @@
             <h2 id="articles-title">See our Blog for News & Success Stories</h2>
           </div>
         </div>
-        <div class="event-week">
-          <div class="home-week-controls" role="group" aria-label="Blog and Success Stories navigation">
-            <button id="slideLeft" type="button" aria-label="Show previous articles" aria-controls="weekly-events" hidden>
-              <span aria-hidden="true"><</span>
-            </button>
-            <button id="slideRight" type="button" aria-label="Show next articles" aria-controls="weekly-events">
-              <span aria-hidden="true">></span>
-            </button>
-          </div>
+        <div class="home-week-controls" id="home-articles-controls" role="group" aria-label="Blog articles navigation">
+          <button id="home-articles-previous" type="button" aria-label="Show previous articles" aria-controls="home-articles" hidden>
+            <span aria-hidden="true"><</span>
+          </button>
+          <button id="home-articles-next" type="button" aria-label="Show next articles" aria-controls="home-articles">
+            <span aria-hidden="true">></span>
+          </button>
+        </div>
+        <div class="home-week" id="home-articles" role="region" tabindex="0" aria-label="Blog articles and community stories. Scroll horizontally to explore.">
           <article class="blog-card">
             <img class="image-placeholder" src="assets/images/placeholder.png" alt="">
             <div class="blog-card-copy"><p class="eyebrow">Article</p><h3>Article title</h3><p>A short introduction to this article.</p></div>
@@ -135,6 +135,6 @@
   </footer>
   <script src="accessibility.js"></script>
   <script src="navigation.js"></script>
-  <script src="events.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

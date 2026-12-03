@@ -89,20 +89,23 @@
               <legend>Parent or guardian contact</legend>
               <p class="field-help">Required for anyone under 18.</p>
               <div class="form-grid">
-                <div class="form-field">
+                <div class="form-field form-field-wide">
                   <label for="guardian-name">Full Name</label>
                   <input id="guardian-name" name="guardian-name" autocomplete="name">
                 </div>
+              </div>
+              <div class="guardian-contact-fields">
                 <div class="form-field">
-                  <label for="guardian-phone">Phone number <span class="field-note"></span></label>
+                  <label for="guardian-phone">Phone number</label>
                   <input id="guardian-phone" name="guardian-phone" type="tel" autocomplete="tel" aria-describedby="guardian-contact-help">
                 </div>
+                <span class="guardian-contact-or" aria-hidden="true">OR</span>
                 <div class="form-field">
-                  <label for="guardian-email">Email address <span class="field-note"></span></label>
+                  <label for="guardian-email">Email address</label>
                   <input id="guardian-email" name="guardian-email" type="email" autocomplete="email" aria-describedby="guardian-contact-help">
                 </div>
               </div>
-              <p class="field-help" id="guardian-contact-help">Provide a phone number, an email address, or both.</p>
+              <p class="field-help" id="guardian-contact-help">Provide either a phone number or email address.</p>
             </fieldset>
 
             <fieldset class="form-group">

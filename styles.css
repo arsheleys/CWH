@@ -729,6 +729,18 @@ select {
   overscroll-behavior-x: contain;
 }
 
+.home-week {
+  display: grid;
+  grid-auto-columns: minmax(280px, 30%);
+  grid-auto-flow: column;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.25rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--control-border) var(--primary-soft);
+  overscroll-behavior-x: contain;
+}
+
 .event-week-container {
   position: relative;
 }
@@ -764,7 +776,7 @@ select {
   padding: 0;
   place-items: center;
   border: 0;
-  background: linear-gradient(90deg, rgb(255 255 255 / 94%), rgb(255 255 255 / 0%));
+  background: linear-gradient(90deg, rgb(255 255 255 / 0%), rgb(255 255 255 / 0%));
   color: var(--primary-dark);
   cursor: pointer;
   font-size: 1.4rem;
@@ -1208,6 +1220,19 @@ select {
   gap: 1rem;
 }
 
+.guardian-contact-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem;
+}
+
+.guardian-contact-or {
+  padding-bottom: 0.65rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
 .form-field-wide {
   grid-column: 1 / -1;
 }
@@ -1399,6 +1424,15 @@ select {
 
   .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .guardian-contact-fields {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .guardian-contact-or {
+    padding: 0;
   }
 
   .form-field-wide {
