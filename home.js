@@ -25,7 +25,7 @@ if (articlesScroller && articleControls && previousButton && nextButton) {
     const gap = Number.parseFloat(getComputedStyle(articlesScroller).columnGap) || 0;
     articlesScroller.scrollBy({
       left: direction * (firstArticle.getBoundingClientRect().width + gap),
-      behavior: "smooth"
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
     });
   };
 

@@ -1,22 +1,24 @@
 # Community Wellbeing Hub
 
-A static, responsive website prototype for a community wellbeing hub. It uses HTML, CSS, and vanilla JavaScript; no build step or package installation is required.
+A static, responsive prototype for a community wellbeing hub. It uses HTML, CSS, and vanilla JavaScript, with no build step or package install.
 
 ## Run locally
 
-Open `index.html` in a web browser.
+Open `index.html` in your browser.
 
 ## Pages
 
-- `index.html` — Home
-- `events.html` — Weekly events and monthly calendar
-- `services.html` — Services and emergency contacts
-- `news.html` — Updates, articles, and community stories
-- `booking.html` — Booking wizard preview
-- `contact.html` — Contact information
+- `index.html` - Home.
+- `events.html` - Weekly events and monthly calendar.
+- `services.html` - Services and emergency contacts.
+- `news.html` - Updates, articles, and community stories.
+- `booking.html` - Booking wizard preview.
+- `contact.html` - Contact information.
 
-The site includes a responsive navigation menu and a persistent larger-text accessibility setting. The booking wizard is a front-end preview: it does not submit bookings or send confirmation codes.
+The site has a responsive menu and a saved larger-text setting. The booking wizard is a demo; it doesn't submit bookings or send confirmation codes.
 
 ## Asset attribution
 
-The placeholder image at `assets/images/placeholder.png` is from [Placehold.net](https://placehold.net/). 
+The placeholder image at `assets/images/placeholder.png` is from [Placehold.net](https://placehold.net/).
+
+The SVGs in `assets/icons/` are from [Bootstrap Icons](https://icons.getbootstrap.com/). They were copied from the [official icon directory](https://github.com/twbs/icons/tree/main/icons) and are unmodified. This site uses `house-door-fill`, `calendar-event`, `heart-pulse-fill`, `journal-text`, `envelope`, `people-fill`, `cash-coin`, `life-preserver`, `geo-alt-fill`, `clock-fill`, and `ticket-perforated-fill`. Bootstrap Icons is copyright the Bootstrap Authors and licensed under MIT; the license is in `assets/icons/LICENSE`.

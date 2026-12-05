@@ -1,17 +1,22 @@
+/* Theme colors and page defaults. */
 :root {
   color-scheme: light;
-  --primary: #0072b2;
-  --primary-dark: #005587;
-  --primary-soft: #eaf4fa;
-  --accent-warm: #e69f00;
-  --accent-green: #009e73;
-  --text: #11181c;
-  --muted: #52606d;
+  --primary: #005ea8;
+  --primary-dark: #004578;
+  --primary-soft: #eaf3fb;
+  --accent-warm: #e2b650;
+  --accent-blue: #00639a;
+  --accent-blue-dark: #004578;
+  --success-soft: #e7f2fa;
+  --accent-warm-soft: #f5e6c6;
+  --text: #17252b;
+  --muted: #4b5d65;
   --surface: #ffffff;
-  --background: #f7f8fa;
-  --border: #cbd5e1;
-  --control-border: #64748b;
-  --focus: #d55e00;
+  --background: #f5f8fc;
+  --border: #778a90;
+  --control-border: #586b70;
+  --focus: #a64000;
+  --error: #9b1c1c;
   --shadow: 0 3px 12px rgb(15 23 42 / 6%);
 }
 
@@ -72,11 +77,21 @@ a {
   color: var(--primary);
 }
 
+/* Focus styles for keyboard users. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.event-week:focus-visible,
+.home-week:focus-visible,
+.calendar-scroll:focus-visible,
+#main-content:focus-visible,
+.wizard-panel h2:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -97,11 +112,40 @@ button {
   margin-inline: auto;
 }
 
+/* Header, navigation, and text-size control. */
 .site-header {
   position: relative;
   z-index: 2;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+}
+
+/* Highlight controls with errors. */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.error-summary {
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--error);
+  border-radius: 4px;
+  color: var(--text);
+  background: #fff4f2;
+  font-weight: 600;
+}
+
+.error-summary[hidden],
+.field-error[hidden] {
+  display: none;
+}
+
+.field-error {
+  margin: 0.4rem 0 0;
+  color: var(--error);
+  font-weight: 600;
 }
 
 .navbar {
@@ -172,11 +216,91 @@ button {
 }
 
 .nav-links a {
+  display: inline-flex;
   color: var(--muted);
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
   transition: color 140ms ease;
+}
+
+/* Use icon masks so they inherit the surrounding text color. */
+.icon {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask-image: var(--icon-mask);
+  mask-image: var(--icon-mask);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.nav-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-home {
+  --icon-mask: url("assets/icons/house-door-fill.svg");
+}
+
+.icon-events {
+  --icon-mask: url("assets/icons/calendar-event.svg");
+}
+
+.icon-services,
+.icon-health {
+  --icon-mask: url("assets/icons/heart-pulse-fill.svg");
+}
+
+.icon-blog {
+  --icon-mask: url("assets/icons/journal-text.svg");
+}
+
+.icon-contact {
+  --icon-mask: url("assets/icons/envelope.svg");
+}
+
+.icon-family {
+  --icon-mask: url("assets/icons/people-fill.svg");
+}
+
+.icon-advice {
+  --icon-mask: url("assets/icons/cash-coin.svg");
+}
+
+.icon-community {
+  --icon-mask: url("assets/icons/calendar-event.svg");
+}
+
+.icon-practical {
+  --icon-mask: url("assets/icons/life-preserver.svg");
+}
+
+.icon-location {
+  --icon-mask: url("assets/icons/geo-alt-fill.svg");
+}
+
+.icon-hours {
+  --icon-mask: url("assets/icons/clock-fill.svg");
+}
+
+.icon-booking {
+  --icon-mask: url("assets/icons/ticket-perforated-fill.svg");
+}
+
+.icon-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
 .nav-links a:hover {
@@ -232,10 +356,12 @@ button {
   border: 0;
 }
 
+/* Home page and cards. */
 .main {
   display: grid;
   min-height: 220px;
   padding: clamp(3.5rem, 7vw, 5rem) 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   text-align: left;
   background: var(--primary-soft);
@@ -243,6 +369,7 @@ button {
 
 .main-content {
   width: min(720px, 100%);
+  min-width: 0;
 }
 
 .main h1 {
@@ -251,6 +378,7 @@ button {
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   line-height: 1.1;
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
 .main-text {
@@ -292,7 +420,7 @@ button {
 }
 
 .button-secondary {
-  border-color: var(--border);
+  border-color: var(--control-border);
   color: var(--text);
   background: var(--surface);
 }
@@ -349,7 +477,7 @@ button {
 }
 
 .card:hover {
-  border-color: var(--accent-green);
+  border-color: var(--accent-blue);
   box-shadow: 0 6px 18px rgb(15 23 42 / 8%);
 }
 
@@ -364,6 +492,11 @@ button {
   background: var(--primary-soft);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.card-icon .icon {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .card h3 {
@@ -404,7 +537,7 @@ button {
 }
 
 .content-card h3,
-.contact-card h3 {
+.contact-card h2 {
   margin-bottom: 0.6rem;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
 }
@@ -459,6 +592,7 @@ select {
   background: var(--surface);
 }
 
+/* Skip link and page layout. */
 .skip-link {
   position: absolute;
   top: 0.5rem;
@@ -532,17 +666,20 @@ select {
 }
 
 .text-link {
+  display: inline-block;
+  min-height: 24px;
   color: var(--primary);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
+/* Service and story cards. */
 .support-note {
   width: min(330px, 42%);
   padding: 1.25rem 1.4rem;
   border: 1px solid var(--border);
-  border-left: 5px solid var(--accent-green);
+  border-left: 5px solid var(--accent-blue);
   border-radius: 6px;
   background: var(--surface);
 }
@@ -620,13 +757,6 @@ select {
   font-size: 0.9rem;
 }
 
-.category-chip-active {
-  border-color: var(--primary);
-  color: #fff;
-  background: var(--primary);
-  font-weight: 600;
-}
-
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -654,15 +784,20 @@ select {
   align-items: flex-start;
 }
 
-.service-index {
-  display: inline-block;
+.service-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
   margin-bottom: 1rem;
-  padding: 0.15rem 0.4rem;
-  border-radius: 3px;
-  color: var(--text);
-  background: var(--accent-warm);
-  font-size: 0.82rem;
-  font-weight: 700;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.service-icon .icon {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .service-card h3,
@@ -717,6 +852,7 @@ select {
   display: inline-block;
 }
 
+/* Event scrollers and controls. */
 .event-week {
   display: grid;
   grid-auto-columns: minmax(280px, 30%);
@@ -769,6 +905,10 @@ select {
   display: none;
 }
 
+.home-week-controls button[hidden] {
+  display: none;
+}
+
 .home-week-controls button {
   display: grid;
   width: 5rem;
@@ -782,6 +922,17 @@ select {
   font-size: 1.4rem;
   font-weight: bolder;
   pointer-events: auto;
+}
+
+.home-week-controls button span {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .event-week-controls[hidden] {
@@ -913,6 +1064,7 @@ select {
   padding-top: 1rem;
 }
 
+/* Keep the calendar scrollable on narrow screens. */
 .calendar-scroll {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -955,7 +1107,7 @@ select {
   place-items: center;
   border-radius: 50%;
   color: var(--text);
-  background: #f5e6c6;
+  background: var(--accent-warm-soft);
   font-size: 0.88rem;
   font-weight: 700;
 }
@@ -974,6 +1126,8 @@ select {
 
 .calendar-day li a {
   display: block;
+  min-height: 24px;
+  padding-block: 0.2rem;
   color: var(--primary-dark);
   font-size: 0.82rem;
   font-weight: 600;
@@ -999,6 +1153,7 @@ select {
   margin-top: 0.65rem;
 }
 
+/* Blog and story cards. */
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1036,6 +1191,7 @@ select {
   grid-template-columns: 1.2fr 1fr;
 }
 
+/* Booking steps and validation. */
 .booking-section {
   padding-bottom: 1rem;
 }
@@ -1078,10 +1234,17 @@ select {
   background: var(--primary);
 }
 
-.booking-step-complete span {
-  border-color: var(--accent-green);
+/* The checkmark is decorative; the text gives the completion status. */
+.booking-step-complete > span:first-child {
+  border-color: var(--accent-blue);
   color: var(--text);
-  background: #e6f5f0;
+  background: var(--success-soft);
+  font-size: 0;
+}
+
+.booking-step-complete > span:first-child::after {
+  content: "✓";
+  font-size: 1rem;
 }
 
 .wizard-panel[hidden] {
@@ -1156,10 +1319,10 @@ select {
   padding: 1.25rem;
   align-items: center;
   gap: 1.25rem;
-  border: 1px solid #a8d7c6;
-  border-left: 5px solid var(--accent-green);
+  border: 1px solid var(--accent-blue);
+  border-left: 5px solid var(--accent-blue);
   border-radius: 8px;
-  background: #e6f5f0;
+  background: var(--success-soft);
 }
 
 .booking-complete[hidden] {
@@ -1174,7 +1337,7 @@ select {
   place-items: center;
   border-radius: 50%;
   color: #fff;
-  background: #006b50;
+  background: var(--accent-blue-dark);
   font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;
@@ -1255,6 +1418,10 @@ select {
   font-weight: 700;
 }
 
+.contact-method-group {
+  margin-top: 1rem;
+}
+
 .checkbox-field {
   display: flex;
   margin: 1.25rem 0;
@@ -1313,6 +1480,7 @@ select {
   margin-bottom: 1rem;
 }
 
+/* Contact cards. */
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1341,6 +1509,7 @@ select {
   background: var(--primary-soft);
 }
 
+/* Stack columns on narrower screens. */
 @media (max-width: 760px) {
   .page-hero-inner {
     align-items: flex-start;
@@ -1468,10 +1637,11 @@ select {
   }
 
   .card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .card {
+    min-width: 0;
     min-height: 0;
   }
 
@@ -1481,6 +1651,7 @@ select {
   }
 }
 
+/* Reduce motion when requested in system settings. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1490,6 +1661,7 @@ select {
   }
 }
 
+/* Switch to the menu button on smaller screens. */
 @media (max-width: 860px) {
   .navbar {
     min-height: 68px;
@@ -1525,7 +1697,8 @@ select {
   }
 
   .nav-links a {
-    display: block;
+    display: flex;
+    align-items: center;
     padding: 0.7rem 0.75rem;
     font-size: 1rem;
   }

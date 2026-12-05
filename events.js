@@ -25,7 +25,7 @@ if (eventWeek && eventWeekControls && buttonLeft && buttonRight) {
     const gap = Number.parseFloat(getComputedStyle(eventWeek).columnGap) || 0;
     eventWeek.scrollBy({
       left: direction * (firstDay.getBoundingClientRect().width + gap),
-      behavior: "smooth"
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
     });
   };
 
