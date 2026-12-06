@@ -230,21 +230,13 @@ select[aria-invalid="true"] {
   transition: color 140ms ease;
 }
 
-/* Use icon masks so they inherit the surrounding text color. */
+/* Size and tint the local SVG icons. */
 .icon {
-  display: inline-block;
+  display: block;
   width: 1.1rem;
   height: 1.1rem;
   flex: 0 0 auto;
-  background-color: currentColor;
-  -webkit-mask-image: var(--icon-mask);
-  mask-image: var(--icon-mask);
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  mask-size: contain;
+  filter: brightness(0) saturate(100%) invert(22%) sepia(97%) saturate(1303%) hue-rotate(184deg) brightness(94%) contrast(101%);
 }
 
 .nav-icon {
@@ -252,53 +244,8 @@ select[aria-invalid="true"] {
   height: 1rem;
 }
 
-.icon-home {
-  --icon-mask: url("assets/icons/house-door-fill.svg");
-}
-
-.icon-events {
-  --icon-mask: url("assets/icons/calendar-event.svg");
-}
-
-.icon-services,
-.icon-health {
-  --icon-mask: url("assets/icons/heart-pulse-fill.svg");
-}
-
-.icon-blog {
-  --icon-mask: url("assets/icons/journal-text.svg");
-}
-
-.icon-contact {
-  --icon-mask: url("assets/icons/envelope.svg");
-}
-
-.icon-family {
-  --icon-mask: url("assets/icons/people-fill.svg");
-}
-
-.icon-advice {
-  --icon-mask: url("assets/icons/cash-coin.svg");
-}
-
-.icon-community {
-  --icon-mask: url("assets/icons/calendar-event.svg");
-}
-
-.icon-practical {
-  --icon-mask: url("assets/icons/life-preserver.svg");
-}
-
-.icon-location {
-  --icon-mask: url("assets/icons/geo-alt-fill.svg");
-}
-
-.icon-hours {
-  --icon-mask: url("assets/icons/clock-fill.svg");
-}
-
-.icon-booking {
-  --icon-mask: url("assets/icons/ticket-perforated-fill.svg");
+.button-primary .icon {
+  filter: brightness(0) invert(1);
 }
 
 .icon-heading {
@@ -410,6 +357,7 @@ select[aria-invalid="true"] {
   padding: 0.6rem 1rem;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   border: 1px solid transparent;
   border-radius: 6px;
   font-weight: 600;
