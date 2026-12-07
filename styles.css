@@ -636,7 +636,7 @@ select {
   width: min(330px, 42%);
   padding: 1.25rem 1.4rem;
   border: 1px solid var(--border);
-  border-left: 5px solid var(--accent-blue);
+  border-left: 5px solid var(--error);
   border-radius: 6px;
   background: var(--surface);
 }
