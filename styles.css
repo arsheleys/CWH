@@ -679,13 +679,32 @@ select {
 .service-toolbar {
   display: flex;
   margin-bottom: 2.25rem;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem;
 }
 
 .search-field {
   width: min(380px, 100%);
+}
+
+.service-search-clear {
+  min-height: 44px;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  color: var(--primary-dark);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.service-filters {
+  min-width: 0;
+}
+
+.service-filter-label {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
 }
 
 .search-field label,
@@ -704,7 +723,7 @@ select {
 
 .category-chip {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0.35rem 0.75rem;
   align-items: center;
   border: 1px solid var(--border);
@@ -712,6 +731,31 @@ select {
   color: var(--text);
   background: var(--surface);
   font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.category-chip[aria-pressed="true"] {
+  border-color: var(--primary-dark);
+  color: #fff;
+  background: var(--primary-dark);
+}
+
+.service-results {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.service-no-results {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border-left: 4px solid var(--accent-blue);
+  background: var(--primary-soft);
+}
+
+.service-no-results[hidden],
+.service-card[hidden] {
+  display: none;
 }
 
 .service-grid {
@@ -755,6 +799,19 @@ select {
 .service-icon .icon {
   width: 1.35rem;
   height: 1.35rem;
+}
+
+.service-tag {
+  display: inline-flex;
+  margin-bottom: 0.65rem;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--primary-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .service-card h3,
@@ -1476,6 +1533,15 @@ select {
 
   .support-note {
     width: min(520px, 100%);
+  }
+
+  .service-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-field {
+    width: 100%;
   }
 
   .service-grid,

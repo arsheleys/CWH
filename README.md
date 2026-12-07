@@ -15,7 +15,6 @@ Open `index.html` in your browser.
 - `booking.html` - Booking wizard preview.
 - `contact.html` - Contact information.
 
-The site has a responsive menu and a saved larger-text setting. The booking wizard is a demo; it doesn't submit bookings or send confirmation codes.
 
 ## Asset attribution
 
