@@ -82,7 +82,8 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible {
+select:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -1639,6 +1640,54 @@ select {
 
 .contact-info-card-primary {
   background: var(--primary-soft);
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.faq-item summary {
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  color: var(--primary-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-item summary:hover {
+  background: var(--primary-soft);
+}
+
+.faq-item[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-answer {
+  padding: 1rem;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-form-panel {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.contact-form-actions {
+  margin-top: 1.25rem;
+}
+
+.contact-form-actions .button {
+  min-height: 44px;
 }
 
 /* Stack columns on narrower screens. */

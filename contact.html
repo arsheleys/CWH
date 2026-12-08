@@ -53,10 +53,82 @@
         </article>
         <article class="contact-info-card contact-info-card-primary">
           <p class="eyebrow">Say hello</p>
-          <h2 class="icon-heading"><img class="icon icon-contact" src="assets/icons/envelope.svg" alt="" aria-hidden="true">Send us a message</h2>
-          <p>Tell us what you have in mind and we’ll get back to you.</p>
+          <h2 class="icon-heading"><img class="icon icon-contact" src="assets/icons/envelope.svg" alt="" aria-hidden="true">Email us directly</h2>
+          <p>Prefer email? Get in touch directly with the Hub.</p>
           <a class="button button-primary" href="mailto:hello@example.com">Email the Hub</a>
         </article>
+      </div>
+    </section>
+
+    <section class="page-section faq-section" aria-labelledby="faq-title">
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">Need to know</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I cancel an event or appointment?</summary>
+          <div class="faq-answer">
+            <p>A dedicated cancellation request form is planned but has not been implemented yet. For now, you can request a cancellation using the <a href="#contact-form">contact form below</a> or by emailing the Hub at <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Are your services paid?</summary>
+          <div class="faq-answer">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to book before attending an event?</summary>
+          <div class="faq-answer">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc dictum sapien eu felis fermentum, vitae varius augue porta.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I bring someone with me?</summary>
+          <div class="faq-answer">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur non augue sed magna interdum dapibus.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>When is the Hub open?</summary>
+          <div class="faq-answer">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin condimentum, arcu id porta posuere, justo ipsum suscipit arcu.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="page-section contact-form-section" aria-labelledby="contact-form-title">
+      <div class="form-panel contact-form-panel">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-form-title">Send us a message</h2>
+        <p class="field-help" id="contact-form-help">This demo form opens a draft in your email app. It does not send or store your message. If no email app opens, use the Email the Hub link above.</p>
+        <form id="contact-form" action="mailto:hello@example.com?subject=Contact%20form%20message" method="post" enctype="text/plain" aria-labelledby="contact-form-title" aria-describedby="contact-form-help">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contact-name">Name <span class="field-note">(required)</span></label>
+              <input id="contact-name" name="Name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email address <span class="field-note">(required)</span></label>
+              <input id="contact-email" name="Email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="contact-subject">Subject <span class="field-note">(optional)</span></label>
+              <input id="contact-subject" name="Subject" type="text" maxlength="120">
+            </div>
+            <div class="form-field form-field-wide">
+              <label for="contact-message">Message <span class="field-note">(required)</span></label>
+              <textarea id="contact-message" name="Message" rows="6" maxlength="3000" required></textarea>
+            </div>
+          </div>
+          <div class="contact-form-actions">
+            <button class="button button-primary" type="submit">Open email app</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>

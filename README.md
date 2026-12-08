@@ -15,8 +15,6 @@ Open `index.html` in your browser.
 - `booking.html` - Booking wizard preview.
 - `contact.html` - Contact information.
 
-Article, service and event cards open an accessible details dialog. Event cards keep booking as a separate action.
-
 ## Image sources
 
 The local photographs below are from [Unsplash](https://unsplash.com/) and are used under the [Unsplash License](https://unsplash.com/license). Local copies keep the pages from depending on remote image requests.
@@ -31,6 +29,6 @@ The local photographs below are from [Unsplash](https://unsplash.com/) and are u
 | `assets/images/community-activity.jpg` | [Unsplash image](https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=82) |
 | `assets/images/community-garden.jpg` | [Unsplash image](https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=82) |
 
-`assets/images/placeholder.png` is retained but no longer used on the pages.
+`assets/images/placeholder.png` is retained but no longer used on the pages, you may find it along older builds of the prototype displayed in screenshots on the report.
 
 The SVGs in `assets/icons/` are from [Bootstrap Icons](https://icons.getbootstrap.com/). They were copied from the [official icon directory](https://github.com/twbs/icons/tree/main/icons) and are unmodified. This site uses `house-door-fill`, `calendar-event`, `heart-pulse-fill`, `journal-text`, `envelope`, `people-fill`, `cash-coin`, `life-preserver`, `geo-alt-fill`, `clock-fill`, and `ticket-perforated-fill`. Bootstrap Icons is copyright the Bootstrap Authors and licensed under MIT; the license is in `assets/icons/LICENSE`.
