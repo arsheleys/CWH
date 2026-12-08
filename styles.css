@@ -831,6 +831,13 @@ select {
   margin-top: auto;
 }
 
+.service-card .detail-trigger,
+.blog-card .detail-trigger,
+.story-card .detail-trigger {
+  min-height: 44px;
+  margin-top: 0.75rem;
+}
+
 .page-section-tinted {
   width: 100%;
   padding-inline: max(1rem, calc((100% - 1120px) / 2));
@@ -1030,7 +1037,8 @@ select {
   transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
 
-.event-card:hover {
+.event-card:hover,
+.event-card:focus-within {
   border-color: var(--primary);
   box-shadow: 0 5px 16px rgb(15 23 42 / 10%);
   transform: translateY(-2px);
@@ -1063,8 +1071,114 @@ select {
   font-weight: 700;
 }
 
-.event-card .text-link {
+.event-card-actions {
+  display: flex;
   margin-top: auto;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.event-card-actions .button {
+  min-height: 44px;
+}
+
+.event-card-actions .button-secondary {
+  color: var(--primary-dark);
+}
+
+.detail-dialog {
+  width: min(940px, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 16px 48px rgb(15 23 42 / 30%);
+}
+
+.detail-dialog::backdrop {
+  background: rgb(15 23 42 / 72%);
+}
+
+.detail-dialog-panel {
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.detail-dialog-back {
+  min-height: 44px;
+  margin: 0.75rem 1rem;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  color: var(--primary-dark);
+  background: transparent;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.detail-dialog-image {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 30vw, 320px);
+  object-fit: cover;
+  background: var(--primary-soft);
+}
+
+.detail-dialog-columns {
+  display: grid;
+  padding: 1.5rem;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.8fr);
+  gap: 1.5rem;
+}
+
+.detail-dialog-main {
+  min-width: 0;
+}
+
+.detail-dialog-main h2 {
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.detail-dialog-meta {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.detail-dialog-contact {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--primary-soft);
+}
+
+.detail-dialog-contact h3 {
+  font-size: 1.15rem;
+}
+
+.detail-dialog-contact dl {
+  margin: 1rem 0;
+}
+
+.detail-dialog-contact dl div + div {
+  margin-top: 0.75rem;
+}
+
+.detail-dialog-contact dt {
+  font-weight: 700;
+}
+
+.detail-dialog-contact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-dialog-booking[hidden] {
+  display: none;
 }
 
 .scroll-hint {
@@ -1197,6 +1311,10 @@ select {
 
 .blog-card .text-link {
   display: inline-block;
+}
+
+.blog-card-copy .detail-trigger {
+  display: inline-flex;
 }
 
 .blog-card-featured {
@@ -1525,6 +1643,10 @@ select {
 
 /* Stack columns on narrower screens. */
 @media (max-width: 760px) {
+  .detail-dialog-columns {
+    grid-template-columns: 1fr;
+  }
+
   .page-hero-inner {
     align-items: flex-start;
     flex-direction: column;
@@ -1596,6 +1718,20 @@ select {
 }
 
 @media (max-width: 520px) {
+  .detail-dialog {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    max-height: calc(100vh - 1rem);
+  }
+
+  .detail-dialog-panel {
+    max-height: calc(100vh - 1rem);
+  }
+
+  .detail-dialog-columns {
+    padding: 1rem;
+  }
+
   .section-title-row,
   .service-toolbar {
     align-items: flex-start;
