@@ -16,7 +16,8 @@ const dialogMarkup = `
           <p>Get in touch if you would like to know more.</p>
           <dl>
             <div><dt>Email</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd></div>
-            <div><dt>Visit</dt><dd>Mapleoak Road 4356, Pine Neighbourhood</dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+1234567890">+123 4567 890</a></dd></div>
+            <div><dt>Visit</dt><dd>Mapleoak Road 4356, Pine Neighbourhood<br><a href="tel:+1234567890">+123 4567 890</a></dd></div>
           </dl>
           <a class="button button-secondary" href="contact.html">Contact us</a>
         </aside>

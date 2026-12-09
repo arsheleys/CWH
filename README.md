@@ -1,6 +1,6 @@
 # Community Wellbeing Hub
 
-A static, responsive prototype for a community wellbeing hub. It uses HTML, CSS, and vanilla JavaScript, with no build step or package install.
+A static, responsive prototype for a community wellbeing hub. It uses HTML, CSS, and vanilla JavaScript, with no build step or package install. Built for the 505IT HCI and Web Development module at Coventry University Wrocław.
 
 ## Run locally
 
