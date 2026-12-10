@@ -50,6 +50,16 @@ const serviceImages = {
   transport: "assets/images/community-activity.jpg"
 };
 
+const imageDescriptions = {
+  "assets/images/community-group.jpg": "People sitting together by the water with mountains and cable lines in the background.",
+  "assets/images/community-activity.jpg": "A small group standing together outdoors on a hillside at sunset.",
+  "assets/images/community-garden.jpg": "Overhead view of soil, a gardening scoop, and small plants.",
+  "assets/images/family-support.jpg": "A large family group holding hands on a beach at sunset.",
+  "assets/images/later-life.jpg": "Audience members watching a performance in an ornate theatre.",
+  "assets/images/wellbeing-yoga.jpg": "A person doing a yoga stretch on a mat by the sea at sunset.",
+  "assets/images/work-skills.jpg": "A group working together around a table with laptops."
+};
+
 const eventImageForTitle = (title) => {
   const lowerTitle = title.toLowerCase();
   if (/wellbeing|yoga|health/.test(lowerTitle)) {
@@ -88,7 +98,10 @@ const getEventMeta = (trigger, card) => {
     }).format(new Date(`${dateTime}T12:00:00`));
   }
 
-  return [dateText, timeElement?.textContent.trim()].filter(Boolean).join(" · ");
+  return {
+    dateText,
+    timeText: timeElement?.textContent.trim() || ""
+  };
 };
 
 const getDetailImage = (kind, card, title) => {
@@ -127,7 +140,9 @@ const setDialogContent = (trigger) => {
   dialogTitle.textContent = title;
   dialogBackButton.textContent =
     kind === "service" ? "Back to services" : kind === "event" ? "Back to events" : "Back to articles";
-  dialogImage.src = getDetailImage(kind, card, title);
+  const imageSource = getDetailImage(kind, card, title);
+  dialogImage.src = imageSource;
+  dialogImage.alt = imageDescriptions[imageSource];
   dialogImage.hidden = false;
   dialogDescription.replaceChildren(
     ...copy.map((text) => {
@@ -138,27 +153,46 @@ const setDialogContent = (trigger) => {
   );
 
   if (kind === "event") {
-    dialogMeta.textContent = getEventMeta(trigger, card);
+    const eventMeta = getEventMeta(trigger, card);
+    dialogMeta.textContent = [eventMeta.dateText, eventMeta.timeText].filter(Boolean).join(" · ");
     dialogMeta.hidden = !dialogMeta.textContent;
-    dialogBooking.setAttribute("aria-label", `Book ${title}`);
+    const eventBookingLink = card?.querySelector(".event-booking-link") || trigger;
+    dialogBooking.href = eventBookingLink.getAttribute("href") || "booking.html";
+    dialogBooking.setAttribute("aria-label", `Book this event: ${title}`);
     dialogBooking.hidden = false;
   } else {
     dialogMeta.textContent = "";
     dialogMeta.hidden = true;
     dialogBooking.hidden = true;
   }
+
+  detailDialog.setAttribute(
+    "aria-describedby",
+    [!dialogMeta.hidden ? "detail-dialog-meta" : "", "detail-dialog-description"]
+      .filter(Boolean)
+      .join(" ")
+  );
 };
 
 document.querySelectorAll("[data-detail-kind]").forEach((trigger) => {
   const card = trigger.closest(".service-card, .event-card, .blog-card, .story-card");
-  const title = card?.querySelector("h3, h4")?.textContent.trim();
+  const visibleText = trigger.textContent.replace(/\s+/g, " ").trim();
+  const nestedTime = trigger.querySelector("time")?.textContent || "";
+  const title = card?.querySelector("h3, h4")?.textContent.trim() ||
+    visibleText.replace(nestedTime, "").trim();
   if (title) {
-    const action = trigger.dataset.detailKind === "service"
-      ? "View service details"
-      : trigger.dataset.detailKind === "event"
-        ? "View event details"
-        : "Read article";
-    trigger.setAttribute("aria-label", `${action}: ${title}`);
+    if (trigger.dataset.detailKind === "event") {
+      const eventMeta = getEventMeta(trigger, card);
+      const isCalendarLink = trigger.matches("a") && Boolean(trigger.closest(".calendar-day"));
+      const eventLabel = isCalendarLink ? visibleText : `${visibleText}: ${title}`;
+      const context = isCalendarLink
+        ? eventMeta.dateText
+        : [eventMeta.dateText, eventMeta.timeText].filter(Boolean).join(", ");
+      trigger.setAttribute("aria-label", [eventLabel, context].filter(Boolean).join(", "));
+    } else {
+      const action = visibleText;
+      trigger.setAttribute("aria-label", `${action}: ${title}`);
+    }
   }
 });
 

@@ -29,6 +29,31 @@ if (bookingWizard) {
   ];
   let currentStep = 1;
 
+  const bookingParams = new URLSearchParams(window.location.search);
+  const selectedEvent = bookingParams.get("event")?.trim();
+  const selectedDateValue = bookingParams.get("date");
+  const selectedTime = bookingParams.get("time")?.trim();
+  const selectedDate = selectedDateValue
+    ? new Date(`${selectedDateValue}T12:00:00Z`)
+    : null;
+  const hasValidSelectedDate = selectedDate &&
+    /^\d{4}-\d{2}-\d{2}$/.test(selectedDateValue) &&
+    !Number.isNaN(selectedDate.valueOf()) &&
+    selectedDate.toISOString().slice(0, 10) === selectedDateValue;
+
+  if (selectedEvent && selectedTime && hasValidSelectedDate) {
+    document.querySelector("#booking-summary-event").textContent = selectedEvent;
+    document.querySelector("#booking-summary-date").textContent =
+      new Intl.DateTimeFormat("en", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(selectedDate);
+    document.querySelector("#booking-summary-time").textContent = selectedTime;
+  }
+
   const getPanel = (step) => panels.find((panel) => Number(panel.dataset.wizardPanel) === step);
 
   // Don't show guardian fields for a future date; validation handles that separately.
@@ -440,6 +465,73 @@ if (bookingWizard) {
     bookingWizard.querySelector("#booking-complete").hidden = false;
     bookingWizard.querySelector("[data-wizard-panel='4'] .wizard-actions").hidden = true;
     status.textContent = "Booking details confirmed in this preview. No booking was submitted.";
+  });
+
+  const exitDialog = document.querySelector("#booking-exit-dialog");
+  const exitTitle = document.querySelector("#booking-exit-title");
+  const exitMessage = document.querySelector("#booking-exit-message");
+  const stayOnBookingButton = document.querySelector("#booking-exit-stay");
+  const confirmExitButton = document.querySelector("#booking-exit-confirm");
+  const exitOptions = {
+    cancel: {
+      title: "Cancel this booking?",
+      message: "If you leave now, the details you entered on this page will be lost.",
+      confirmLabel: "Yes, cancel booking"
+    },
+    change: {
+      title: "Choose a different event?",
+      message: "If you leave to choose another event, the details you entered on this page will be lost.",
+      confirmLabel: "Choose a different event"
+    }
+  };
+  let pendingExit = "";
+  let exitTrigger = null;
+  let confirmedExit = false;
+
+  document.querySelectorAll("[data-booking-exit]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const option = exitOptions[trigger.dataset.bookingExit];
+      if (!option) {
+        return;
+      }
+
+      pendingExit = trigger.dataset.bookingExit;
+      exitTrigger = trigger;
+      exitTitle.textContent = option.title;
+      exitMessage.textContent = option.message;
+      confirmExitButton.textContent = option.confirmLabel;
+      exitDialog.showModal();
+      stayOnBookingButton.focus();
+    });
+  });
+
+  stayOnBookingButton.addEventListener("click", () => exitDialog.close());
+  confirmExitButton.addEventListener("click", () => {
+    const action = pendingExit;
+    confirmedExit = true;
+    exitDialog.close();
+
+    if (action === "cancel") {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.assign("events.html");
+      }
+      return;
+    }
+
+    if (action === "change") {
+      window.location.assign("events.html");
+      return;
+    }
+  });
+  exitDialog.addEventListener("close", () => {
+    if (!confirmedExit && exitTrigger?.isConnected) {
+      exitTrigger.focus();
+    }
+    pendingExit = "";
+    exitTrigger = null;
+    confirmedExit = false;
   });
 
   updateGuardianFields();

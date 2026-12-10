@@ -673,6 +673,16 @@ select {
   text-underline-offset: 0.2em;
 }
 
+.text-link-button {
+  min-height: 44px;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 /* Service and story cards. */
 .support-note {
   width: min(330px, 42%);
@@ -1455,13 +1465,49 @@ select {
 .wizard-actions {
   display: flex;
   margin-top: 1.75rem;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
+.wizard-actions .button {
+  min-height: 44px;
+}
+
 .wizard-actions-end {
   justify-content: flex-end;
+}
+
+.booking-exit-dialog {
+  width: min(480px, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 16px 48px rgb(15 23 42 / 30%);
+}
+
+.booking-exit-dialog::backdrop {
+  background: rgb(15 23 42 / 72%);
+}
+
+.booking-exit-dialog h2 {
+  font-size: 1.4rem;
+}
+
+.booking-exit-actions {
+  display: flex;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.booking-exit-actions .button {
+  min-height: 44px;
 }
 
 .review-list {

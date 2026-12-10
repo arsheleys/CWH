@@ -1,3 +1,33 @@
+const createEventBookingHref = (eventName, eventDate, eventTime) => {
+  if (!eventName || !eventDate || !eventTime) {
+    throw new Error("Event booking links require a name, date, and time.");
+  }
+
+  const params = new URLSearchParams({
+    event: eventName,
+    date: eventDate,
+    time: eventTime
+  });
+  return `booking.html?${params.toString()}`;
+};
+
+document.querySelectorAll(".event-card .event-booking-link").forEach((link) => {
+  const card = link.closest(".event-card");
+  const eventDay = card?.closest(".event-day");
+  const eventName = card?.querySelector("h4")?.textContent.trim();
+  const eventDate = eventDay?.querySelector(".event-day-label time")?.dateTime;
+  const eventTime = card?.querySelector(".event-time")?.textContent.trim();
+  link.href = createEventBookingHref(eventName, eventDate, eventTime);
+});
+
+document.querySelectorAll(".calendar-day a[data-detail-kind='event']").forEach((link) => {
+  const eventTime = link.querySelector("time");
+  const dateTime = eventTime?.dateTime;
+  const eventName = eventTime ? link.textContent.replace(eventTime.textContent, "").trim() : "";
+  const [eventDate, timeValue] = dateTime?.split("T") || [];
+  link.href = createEventBookingHref(eventName, eventDate, eventTime?.textContent.trim() || timeValue);
+});
+
 const eventWeek = document.getElementById("weekly-events");
 const eventWeekControls = document.querySelector(".event-week-controls");
 const buttonLeft = document.getElementById("slideLeft");

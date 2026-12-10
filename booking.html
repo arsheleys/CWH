@@ -84,7 +84,8 @@
               <p class="field-help" id="contact-help">Enter at least one contact method. If you provide both, a live service would use your phone number. Phone numbers may contain digits, spaces, +, - and parentheses.</p>
               <p class="field-error" id="phone-error" hidden></p>
             </fieldset>
-            <div class="wizard-actions wizard-actions-end">
+            <div class="wizard-actions">
+              <button class="button button-secondary booking-exit-trigger" type="button" data-booking-exit="cancel">Cancel booking</button>
               <button class="button button-primary" type="button" data-wizard-next>Continue</button>
             </div>
           </section>
@@ -145,6 +146,7 @@
             </fieldset>
 
             <div class="wizard-actions">
+              <button class="button button-secondary booking-exit-trigger" type="button" data-booking-exit="cancel">Cancel booking</button>
               <button class="button button-secondary" type="button" data-wizard-back>Back</button>
               <button class="button button-primary" type="button" data-wizard-next>Continue</button>
             </div>
@@ -162,6 +164,7 @@
             </div>
             <p class="field-help" id="code-help">Code delivery and verification are not connected in this prototype; enter any six digits to preview the next step.</p>
             <div class="wizard-actions">
+              <button class="button button-secondary booking-exit-trigger" type="button" data-booking-exit="cancel">Cancel booking</button>
               <button class="button button-secondary" type="button" data-wizard-back>Back</button>
               <button class="button button-primary" type="button" data-wizard-next>Continue</button>
             </div>
@@ -184,6 +187,7 @@
             </label>
             <p class="field-error" id="confirm-details-error" hidden></p>
             <div class="wizard-actions">
+              <button class="button button-secondary booking-exit-trigger" type="button" data-booking-exit="cancel">Cancel booking</button>
               <button class="button button-secondary" type="button" data-wizard-back>Back</button>
               <button class="button button-primary" type="submit">Finish booking</button>
             </div>
@@ -203,17 +207,26 @@
             <p class="eyebrow">Your selection</p>
             <h2 id="summary-title">Event details</h2>
             <dl>
-              <div><dt>Event</dt><dd>Event or workshop</dd></div>
-              <div><dt>Date</dt><dd>Date to be confirmed</dd></div>
-              <div><dt>Time</dt><dd>Time to be confirmed</dd></div>
+              <div><dt>Event</dt><dd id="booking-summary-event">Event or workshop</dd></div>
+              <div><dt>Date</dt><dd id="booking-summary-date">Date to be confirmed</dd></div>
+              <div><dt>Time</dt><dd id="booking-summary-time">Time to be confirmed</dd></div>
             </dl>
-            <a class="text-link" href="events.html">Choose a different event</a>
+            <button class="text-link text-link-button" type="button" data-booking-exit="change">Choose a different event</button>
           </section>
           <p class="privacy-note">Your contact details will be used to manage this booking.</p>
         </aside>
       </div>
     </section>
   </main>
+
+  <dialog class="booking-exit-dialog" id="booking-exit-dialog" aria-labelledby="booking-exit-title" aria-describedby="booking-exit-message">
+    <h2 id="booking-exit-title"></h2>
+    <p id="booking-exit-message"></p>
+    <div class="booking-exit-actions">
+      <button class="button button-secondary" id="booking-exit-stay" type="button">Keep booking</button>
+      <button class="button button-primary" id="booking-exit-confirm" type="button"></button>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
